@@ -1,0 +1,118 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@test.com",
+      "password": "1234",
+      "role": "admin",
+      "name": "Administrador"
+    },
+    {
+      "id": "2",
+      "email": "user@test.com",
+      "password": "1234",
+      "role": "colab",
+      "name": "Usuario"
+    },
+    {
+      "id": "3",
+      "email": "user2@test.com",
+      "password": "1234",
+      "role": "colab",
+      "name": "Usuario 2"
+    }
+  ],
+  "movies": [
+    {
+      "movieId": "1",
+      "title": "Scary MovieS",
+      "workspace": "Sala A",
+      "date": "2026-01-15",
+      "startHour": "08:00",
+      "totalCapacity": "10",
+      "usedCapacity": "0",
+      "status": "active",
+      "id": "Q3AjucsyiRs"
+    },
+    {
+      "movieId": 2,
+      "title": "Madagascar",
+      "workspace": "Sala B",
+      "date": "2026-01-15",
+      "startHour": "10:00",
+      "totalCapacity": "10",
+      "usedCapacity": "0",
+      "status": "active",
+      "id": "n1c312bG4BA"
+    }
+  ],
+  "reservations": [
+    {
+      "reservationId": "3",
+      "title": "Madagascar",
+      "userId": "2",
+      "workspace": "Sala A",
+      "date": "2026-01-15",
+      "startHour": "08:00",
+      "reason": "Sprint Planning",
+      "status": "pendiente",
+      "id": "eFpcMpMKenM"
+    },
+    {
+      "reservationId": 2,
+      "title": "Madagascar",
+      "userId": 3,
+      "workspace": "Sala B",
+      "date": "2026-01-15",
+      "startHour": "10:00",
+      "reason": "Daily Meeting",
+      "status": "approved",
+      "id": "_ILFTaNKBqQ"
+    },
+    {
+      "reservationId": "3",
+      "title": "Rayo",
+      "userId": "1",
+      "workspace": "Sala A",
+      "date": "2026-06-07",
+      "startHour": "21:50",
+      "reason": "Sprint Planning",
+      "status": "pendiente",
+      "id": "LaOIksHYBZw"
+    },
+    {
+      "reservationId": "2",
+      "title": "Rayo",
+      "userId": "3",
+      "workspace": "Sala A",
+      "date": "2026-06-07",
+      "startHour": "20:00",
+      "reason": "Quiero asitir",
+      "status": "pendiente",
+      "id": "PNfnuFYHAZE"
+    },
+    {
+      "reservationId": "6",
+      "title": "Rat",
+      "userId": "3",
+      "workspace": "Sala A",
+      "date": "2026-06-06",
+      "startHour": "20:00",
+      "reason": "Sprint Planning",
+      "status": "pendiente",
+      "id": "5H6lpLFwX6s"
+    },
+    {
+      "reservationId": "3",
+      "title": "as",
+      "userId": "2",
+      "workspace": "Sala A",
+      "date": "2026-06-06",
+      "startHour": "21:02",
+      "reason": "ewr",
+      "status": "pendiente",
+      "id": "nMT-y6JFjec"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
