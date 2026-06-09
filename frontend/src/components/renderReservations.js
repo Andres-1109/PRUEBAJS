@@ -1,6 +1,7 @@
 import { editReservation } from '../pages/editReservation.js';
 import { navigateTo } from '../router/router.js';
 import { deleteItem } from '../services/api.js';
+import { authStore } from '../store/authStore.js';
 
 
 export function renderReservations(reservations, onDelete) {
@@ -19,14 +20,15 @@ export function renderReservations(reservations, onDelete) {
       <td class="p-3 text-center">${reservation.startHour}</td>
       <td class="p-3 text-center">${reservation.reason}</td>
       <td class="p-3 text-center">${reservation.status}</td>
-      <td class="p-3 text-center align-middle">
+      ${authStore.user.role==="admin" ?`<td class="p-3 text-center align-middle">
         <button id="${reservation.id}-btn-edit-reservation" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">✏️</button>
         <button id="${reservation.id}-btn-delete-reservation" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">🗑️</button>
-      </td>
+      </td> ` : ""}
     `;
     tbody.appendChild(tr);
 
-    document.getElementById(`${reservation.id}-btn-delete-reservation`).addEventListener('click', async () => {
+    if(authStore.user.role ==="admin"){
+      document.getElementById(`${reservation.id}-btn-delete-reservation`).addEventListener('click', async () => {
       await deleteItem("reservations",reservation.id);
       onDelete();
     });
@@ -34,5 +36,6 @@ export function renderReservations(reservations, onDelete) {
     document.getElementById(`${reservation.id}-btn-edit-reservation`).addEventListener('click', async () => {
        await editReservation(reservation);
     });
+   }
   });
 }

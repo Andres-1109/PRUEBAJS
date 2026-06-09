@@ -57,11 +57,7 @@ export function loginPage(){
 
         authStore.onLogin(user);
 
-        if(user.role ==='admin'){
-            navigateTo('/admin')
-        } else {
-            navigateTo('/collaborator')
-        }
+        navigateTo('/mainPage')
         
     })
 }

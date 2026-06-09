@@ -1,5 +1,5 @@
-import { adminPage } from "../pages/adminPage"
-import { collaboratorPage } from "../pages/collaboratorPage"
+import { mainPage } from "../pages/mainPage"
+// import { collaboratorPage } from "../pages/collaboratorPage"
 import { createMovie } from "../pages/createMovie"
 import { createReservation } from "../pages/createReservation"
 import { editMovie } from "../pages/editMovie"
@@ -15,10 +15,10 @@ if (!authStore.isLoged) {
 
 export const routes = [
   { path: '/login',   component: loginPage,   protected: false },
-  { path: '/admin',   component: adminPage,   protected: true  },
+  { path: '/mainPage',   component: mainPage,   protected: true  },
   { path: '/createMovie',    component: createMovie,    protected: true  },
   { path: '/createReservation',    component: createReservation,    protected: true  },
-  { path: '/collaborator', component: collaboratorPage, protected: true  }
+  // { path: '/collaborator', component: collaboratorPage, protected: true  }
 ]
 
 export function navigate() {
@@ -41,7 +41,7 @@ export function navigate() {
 }
 
 window.addEventListener('popstate', navigate)
-navigate()
+navigate()  
 
 export function navigateTo(path) {
   window.history.pushState({}, '', path)

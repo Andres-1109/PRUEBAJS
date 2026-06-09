@@ -11,14 +11,14 @@
       "id": "2",
       "email": "user@test.com",
       "password": "1234",
-      "role": "colab",
-      "name": "Usuario"
+      "role": "collab",
+      "name": "Usuario 1"
     },
     {
       "id": "3",
       "email": "user2@test.com",
       "password": "1234",
-      "role": "colab",
+      "role": "collab",
       "name": "Usuario 2"
     }
   ],
@@ -112,6 +112,17 @@
       "reason": "ewr",
       "status": "pendiente",
       "id": "nMT-y6JFjec"
+    },
+    {
+      "reservationId": "3",
+      "title": "Ray",
+      "userId": "2",
+      "workspace": "Sala A",
+      "date": "2026-06-10",
+      "startHour": "17:00",
+      "reason": "Test",
+      "status": "confirmada",
+      "id": "HVZ48kjkU4k"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

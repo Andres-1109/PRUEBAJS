@@ -1,6 +1,7 @@
 import { editMovie } from '../pages/editMovie.js';
 import { navigateTo } from '../router/router.js';
 import { deleteItem } from '../services/api.js';
+import { authStore } from '../store/authStore.js';
 
 
 export function renderMovies(movies, onDelete) {
@@ -19,14 +20,15 @@ export function renderMovies(movies, onDelete) {
       <td class="p-3 text-center">${movie.totalCapacity}</td>
       <td class="p-3 text-center">${movie.usedCapacity}</td>
       <td class="p-3 text-center">${movie.status}</td>
-      <td class="p-3 text-center align-middle">
+      ${authStore.user.role==="admin" ? `<td class="p-3 text-center align-middle">
         <button id="${movie.id}-btn-edit-movie" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">✏️</button>
         <button id="${movie.id}-btn-delete-movie" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">🗑️</button>
-      </td>
+      </td>`:""}
     `;
     tbody.appendChild(tr);
 
-    document.getElementById(`${movie.id}-btn-delete-movie`).addEventListener('click', async () => {
+    if (authStore.user.role === "admin") {
+      document.getElementById(`${movie.id}-btn-delete-movie`).addEventListener('click', async () => {
       await deleteItem("movies",movie.id);
       onDelete();
     });
@@ -34,5 +36,6 @@ export function renderMovies(movies, onDelete) {
     document.getElementById(`${movie.id}-btn-edit-movie`).addEventListener('click', async () => {
        await editMovie(movie);
     });
+   }
   });
 }
